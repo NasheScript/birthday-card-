@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Baba - F1 Style</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(to bottom, #111, #1a1a1a);
+      font-family: 'Orbitron', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .track {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 300px;
+      margin-left: -300px;
+      margin-top: -150px;
+      border: 4px dashed #ff5500;
+      border-radius: 50% / 25%;
+      box-shadow: 0 0 40px #ff5500;
+      z-index: 1;
+    }
+
+    .car {
+      position: absolute;
+      width: 60px;
+      height: 30px;
+      background: url('https://i.imgur.com/Jz3dc8A.png') no-repeat center/contain;
+      transform-origin: center center;
+      animation: drive 8s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes drive {
+      0% { transform: rotate(0deg) translateX(300px) rotate(0deg); }
+      25% { transform: rotate(90deg) translateX(150px) rotate(-90deg); }
+      50% { transform: rotate(180deg) translateX(300px) rotate(-180deg); }
+      75% { transform: rotate(270deg) translateX(150px) rotate(-270deg); }
+      100% { transform: rotate(360deg) translateX(300px) rotate(-360deg); }
+    }
+
+    .gift-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      margin-left: -50px;
+      margin-top: -50px;
+      background: #ff5500;
+      border-radius: 10px;
+      box-shadow: 0 0 30px #ff5500;
+      transform: scale(1);
+      transition: all 1s ease-in-out;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: #fff;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      transform-origin: top;
+      transition: transform 1s ease-in-out;
+    }
+
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(0, 0, 0, 0.8);
+      padding: 30px 50px;
+      border: 3px solid #ff5500;
+      border-radius: 20px;
+      text-align: center;
+      color: #ff5500;
+      font-size: 1.5rem;
+      box-shadow: 0 0 30px #ff5500;
+      transition: transform 1s ease-in-out;
+      z-index: 4;
+    }
+
+    .show-lid {
+      transform: rotateX(120deg);
+    }
+
+    .show-message {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .prompt {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #888;
+      font-size: 1rem;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <div class="track"></div>
+  <div class="car"></div>
+  <div class="gift-box" id="giftBox">
+    <div class="gift-lid" id="giftLid"></div>
+  </div>
+  <div class="message" id="message">
+    Happy 28th Birthday Baba<br />🎉 Cheers to Watching More McLaren F1 Races  🏎️
+  </div>
+  <div class="prompt">Click the gift box 🎁</div>
+
+  <script>
+    const giftBox = document.getElementById('giftBox');
+    const giftLid = document.getElementById('giftLid');
+    const message = document.getElementById('message');
+
+    giftBox.addEventListener('click', () => {
+      giftLid.classList.add('show-lid');
+      message.classList.add('show-message');
+    });
+  </script>
+</body>
+</html>
